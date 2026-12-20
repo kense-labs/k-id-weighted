@@ -1,6 +1,6 @@
 # k-id-weighted
 
-K0199 · 加权抽样 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0199 · 加权抽样 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 离散加权前缀和抽样器，拒绝负权重、全零权重与越界抽取点 roll，保证零权重项永远不会被选中。
 
@@ -11,7 +11,7 @@ K0199 · 加权抽样 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import id_weighted;`：
 
 ```sh
-k add kense-labs/k-id-weighted --version "^0.1.0"
+k add kense-labs/k-id-weighted --version "^0.1.1"
 k lock
 k audit
 ```
