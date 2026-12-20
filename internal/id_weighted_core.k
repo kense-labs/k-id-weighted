@@ -1,4 +1,4 @@
-namespace core;
+namespace id_weighted_core;
 import std;
 
 fn sum_weights(weights: const i64[:]) -> i64 {
