@@ -11,10 +11,11 @@ fn sum_weights(weights: const i64[:]) -> i64 {
 }
 
 fn select_bucket(weights: const i64[:], roll: i64) -> i64 {
-    var acc: i64 = 0;
+    var acc:    i64 = 0;
+    var chosen: i64 = -1;
     for i in weights.len {
         acc += weights[i];
-        if roll < acc { return i; }
+        if chosen < 0 && roll < acc { chosen = i; }
     }
-    return -1;
+    return chosen;
 }
