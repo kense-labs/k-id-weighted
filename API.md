@@ -3,8 +3,12 @@
 建议导入名为 `id_weighted`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-choose_weighted(input, options) -> Result
-weighted_diagnostic(error) -> Diagnostic
+choose_weighted(weights: const i64[:], roll: i64, chosen_idx: i64&) -> i64
+total_weight(weights: const i64[:]) -> i64
+build_table(weights: const i64[:], tbl: WeightedTable&) -> i64
+choose_from_table(tbl: const WeightedTable&, roll: i64, chosen_idx: i64&) -> i64
+sample_from_table(tbl: const WeightedTable&, seed: u64, chosen_idx: i64&) -> i64
+weighted_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

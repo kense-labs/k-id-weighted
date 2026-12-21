@@ -31,4 +31,13 @@ fn main() {
         law(k, false, rc == 0, idx == -1);
         k += 1;
     }
+    // Test WeightedTable
+    var tbl = id_weighted::WeightedTable { .. };
+    let brc = id_weighted::build_table(ws[..], tbl);
+    var ti: i64 = -1;
+    var si: i64 = -1;
+    let post_t = brc == 0 && id_weighted::total_weight(ws[..]) == 6
+        && id_weighted::choose_from_table(tbl, 3, ti) == 0 && ti == 2
+        && id_weighted::sample_from_table(tbl, 99, si) == 0 && si >= 0 && si < 4 && ws[si] > 0;
+    law(k, true, brc == 0, post_t);
 }

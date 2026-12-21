@@ -1,21 +1,22 @@
 namespace id_weighted_core;
 import std;
 
-inline fn sum_weights(weights: const i64[:]) -> i64 {
-    var tot: i64 = 0;
-    for i in weights.len {
-        if weights[i] < 0 { return -1; }
-        tot += weights[i];
-    }
-    return tot;
+inline fn splitmix64(state: u64&) -> u64 {
+    state += 0x9e3779b97f4a7c15;
+    var z = state;
+    z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9;
+    z = (z ^ (z >> 27)) * 0x94d049bb133111eb;
+    return z ^ (z >> 31);
 }
 
-inline fn select_bucket(weights: const i64[:], roll: i64) -> i64 {
-    var acc:    i64 = 0;
-    var chosen: i64 = -1;
-    for i in weights.len {
-        acc += weights[i];
-        if chosen < 0 && roll < acc { chosen = i; }
+inline fn sum_weights(weights: const i64[:]) -> i64 {
+    let n = weights.len;
+    if n == 0 { return -1; }
+    var tot: i64 = 0;
+    for i in 0..n {
+        let w = weights[i];
+        if w < 0 { return -1; }
+        tot += w;
     }
-    return chosen;
+    return tot;
 }

@@ -8,6 +8,7 @@ fn main() {
     assert(id_weighted::choose_weighted(ws[..], 0, idx) == 0 && idx == 0);
     assert(id_weighted::choose_weighted(ws[..], 2, idx) == 0 && idx == 2);
     assert(id_weighted::choose_weighted(ws[..], 5, idx) == 0 && idx == 3);
+    assert(id_weighted::total_weight(ws[..]) == 6);
 
     // 02: roll == total rejected; negative weight rejected
     let rc_r = id_weighted::choose_weighted(ws[..], 6, idx);
@@ -19,5 +20,14 @@ fn main() {
     // 03: all-zero weights rejected
     let zeros: i64[2] = [0, 0];
     assert(id_weighted::choose_weighted(zeros[..], 0, idx) == 1);
+
+    // 04: WeightedTable build_table, choose_from_table, sample_from_table
+    var tbl = id_weighted::WeightedTable { .. };
+    assert(id_weighted::build_table(ws[..], tbl) == 0 && tbl.total == 6);
+    assert(id_weighted::choose_from_table(tbl, 0, idx) == 0 && idx == 0);
+    assert(id_weighted::choose_from_table(tbl, 2, idx) == 0 && idx == 2);
+    assert(id_weighted::choose_from_table(tbl, 5, idx) == 0 && idx == 3);
+    assert(id_weighted::choose_from_table(tbl, 6, idx) == 2 && idx == -1);
+    assert(id_weighted::sample_from_table(tbl, 42, idx) == 0 && idx >= 0 && idx < 4 && ws[idx] > 0);
     print("E2E OK");
 }
