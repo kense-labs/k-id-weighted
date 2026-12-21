@@ -1,7 +1,7 @@
 namespace id_weighted_core;
 import std;
 
-fn sum_weights(weights: const i64[:]) -> i64 {
+inline fn sum_weights(weights: const i64[:]) -> i64 {
     var tot: i64 = 0;
     for i in weights.len {
         if weights[i] < 0 { return -1; }
@@ -10,7 +10,7 @@ fn sum_weights(weights: const i64[:]) -> i64 {
     return tot;
 }
 
-fn select_bucket(weights: const i64[:], roll: i64) -> i64 {
+inline fn select_bucket(weights: const i64[:], roll: i64) -> i64 {
     var acc:    i64 = 0;
     var chosen: i64 = -1;
     for i in weights.len {
