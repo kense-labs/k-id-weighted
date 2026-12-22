@@ -2,7 +2,14 @@
   "scope": "离散加权前缀和抽样器，拒绝负权重、全零权重与越界抽取点 roll，保证零权重项永远不会被选中。",
   "domain": "权重表 [2, 0, 3, 1](总重 6) 与含负/全零权重下枚举 roll=-1..7，核对落桶区间与零权重零命中不变式。",
   "mutant": [
-    "if roll < 0 || roll >= total",
-    "if roll < 0 || roll > total"
-  ]
+    "if roll < 0 || roll >= tot { return 2; }",
+    "if roll < 0 || roll > tot { return 2; }"
+  ],
+  "verifiedBounds": {
+    "full": 14,
+    "prefix": 13,
+    "previousFull": 13,
+    "previousSource": "7f38582a1f5d29195e4d157980e3c9c6d0e2b90e",
+    "preservedRowsSha256": "a34a915be0300aabf472845dd90942bfb4fa768ec0b52cad4de98531b6a84521"
+  }
 }
