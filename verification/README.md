@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `7f38582a1f5d29195e4d157980e3c9c6d0e2b90e`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `ccf427b05e8a5b0a0bb8b595235d4216954d3d9d`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为离散加权前缀和抽样器，拒绝负权重、全零权重与越界抽取点 roll，保证零权重项永远不会被选中。
-- [独立判据及枚举](model.k) 生成 13 个观察值，期望为真的有 6 个，为假的有 7 个。
+- [独立判据及枚举](model.k) 生成 14 个观察值，期望为真的有 7 个，为假的有 7 个。
 - 输入边界为权重表 [2, 0, 3, 1](总重 6) 与含负/全零权重下枚举 roll=-1..7，核对落桶区间与零权重零命中不变式。
-- 契约文件 SHA-256 为 `c3395bbe4dff62a63c216276149c297ff7f14c565d39a56bddf5986c4ce5934a`。
+- 契约文件 SHA-256 为 `c5e3fad7827db31e8e82a33e2f4b32ea77953817f56e95cbac24166a32add98c`。
 
 ## 结果
 
 ```text
-states: 25 generated, 13 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=12 Evaluate=12
-VERDICT: PASS
 states: 27 generated, 14 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=13 Evaluate=13
+VERDICT: PASS
+states: 29 generated, 15 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=14 Evaluate=14
 VERDICT: PASS
 ```
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `if roll < 0 || roll >= total` 改为 `if roll < 0 || roll > total` 后，第 8 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if roll < 0 || roll >= tot { return 2; }` 改为 `if roll < 0 || roll > tot { return 2; }` 后，第 8 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
